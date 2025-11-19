@@ -1,0 +1,21 @@
+{% extends 'salas/base.html' %}
+{% block content %}
+
+<h2>{{ sala.nombre }}</h2>
+
+{% if reserva %}
+    <div class="alert alert-warning">
+        <p><strong>RUT:</strong> {{ reserva.rut }}</p>
+        <p><strong>Inicio:</strong> {{ reserva.fecha_inicio }}</p>
+        <p><strong>Término:</strong> {{ reserva.fecha_termino }}</p>
+        <p><strong>Duración:</strong> {{ reserva.duracion }} hora(s)</p>
+    </div>
+{% else %}
+    <div class="alert alert-success">
+        La sala está disponible.
+    </div>
+{% endif %}
+
+<a href="/" class="btn btn-secondary mt-3">Volver</a>
+
+{% endblock %}
