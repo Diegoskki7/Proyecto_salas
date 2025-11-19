@@ -1,0 +1,27 @@
+{% extends 'salas/base.html' %}
+{% block content %}
+
+<h2>Salas de Estudio</h2>
+
+<div class="row mt-4">
+    {% for sala in salas %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>{{ sala.nombre }}</h5>
+                <p>Capacidad: {{ sala.capacidad }}</p>
+
+                {% if sala.disponible %}
+                    <span class="badge bg-success">Disponible</span>
+                    <a href="/reservar/{{ sala.id }}/" class="btn btn-primary btn-sm mt-3">Reservar</a>
+                {% else %}
+                    <span class="badge bg-danger">Ocupada</span>
+                    <a href="/sala/{{ sala.id }}/" class="btn btn-secondary btn-sm mt-3">Ver detalle</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
